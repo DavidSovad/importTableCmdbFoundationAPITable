@@ -1,0 +1,6 @@
+name,serial_id,description,assignment_group
+Web Server 01,SN-20240001,Primary web server for production environment,IT Infrastructure
+Database Server 01,SN-20240002,MySQL primary database server,Database Team
+Application Server 01,SN-20240003,Java application server tier 1,Application Support
+Firewall 01,SN-20240004,Perimeter firewall North DMZ,Network Operations
+Load Balancer 01,SN-20240005,HAProxy load balancer for web tier,IT Infrastructure

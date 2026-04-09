@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ServiceNow Update Set: Import CMDB Foundation Catalog
+  ======================================================
+  Description : Creates an Import Set table (u_import_cmdb_foundation) and a
+                Transform Map targeting cmdb_ci.  The first column (name) is
+                configured as the coalesce (deduplication) key so that
+                re-running an import updates existing records instead of
+                inserting duplicates.
+
+  Excel columns expected (in any order, header row required):
+    name               → cmdb_ci.name              (coalesce key)
+    serial_id          → cmdb_ci.serial_number
+    description        → cmdb_ci.short_description
+    assignment_group   → cmdb_ci.assignment_group   (resolved by group name)
+
+  How to deploy
+  -------------
+  1. In ServiceNow navigate to System Update Sets › Retrieved Update Sets.
+  2. Click "Import Update Set from XML" and upload this file.
+  3. Click "Preview Update Set", resolve any conflicts, then "Commit Update Set".
+  4. To import your Excel data go to System Import Sets › Load Data,
+     choose table "Import CMDB Foundation" and upload the Excel/CSV file.
+  5. Open the created Import Set, click "Transform" and select the
+     "Import CMDB Foundation Transform" map.
+
+  Sys-ID key
+  ----------
+  Update Set               : f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6
+  Import table             : a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7
+  Field u_name             : b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8
+  Field u_serial_id        : c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9
+  Field u_description      : d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0
+  Field u_assignment_group : e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1
+  Transform Map            : f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2
+  Entry – name (coalesce)  : a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3
+  Entry – serial_number    : b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4
+  Entry – short_description: c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5
+  Entry – assignment_group : d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6
+-->
+<unload unload_date="2026-04-09 00:00:00">
+
+  <!-- ═══════════════════════════════════════════════════════
+       Update Set header
+       ═══════════════════════════════════════════════════════ -->
+  <sys_remote_update_set action="INSERT_OR_UPDATE">
+    <application display_value="Global">global</application>
+    <description>Import set table and transform map for loading CMDB CI records from Excel. Columns: name (coalesce), serial_id, description, assignment_group. Target table: cmdb_ci.</description>
+    <installed>false</installed>
+    <inserted>0</inserted>
+    <name>Import CMDB Foundation Catalog</name>
+    <origin_sys_id>f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</origin_sys_id>
+    <parent/>
+    <remote_sys_id>f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</remote_sys_id>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <state>complete</state>
+    <sys_class_name>sys_remote_update_set</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <update_count>10</update_count>
+    <update_set display_value=""/>
+  </sys_remote_update_set>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 1 – Import Set Table: u_import_cmdb_foundation
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_db_object_a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_db_object">
+  <sys_db_object action="INSERT_OR_UPDATE">
+    <access>public</access>
+    <alter_access>true</alter_access>
+    <caller_access/>
+    <client_scripts_applied>false</client_scripts_applied>
+    <create_access>true</create_access>
+    <create_access_controls>false</create_access_controls>
+    <delete_access>true</delete_access>
+    <extension_model/>
+    <is_extendable>false</is_extendable>
+    <label>Import CMDB Foundation</label>
+    <live_feed_enabled>false</live_feed_enabled>
+    <name>u_import_cmdb_foundation</name>
+    <read_access>false</read_access>
+    <super_class display_value="Import Set Row">sys_import_set_row</super_class>
+    <sys_class_name>sys_db_object</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>u_import_cmdb_foundation</sys_name>
+    <sys_overrides/>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_db_object_a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <user_role/>
+    <write_access>true</write_access>
+  </sys_db_object>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Table</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 2 – Field: u_name (string, 255)
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_dictionary_b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_dictionary">
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <attributes/>
+    <audit>false</audit>
+    <calculation/>
+    <choice>0</choice>
+    <choice_field/>
+    <choice_table/>
+    <column_label>Name</column_label>
+    <comments/>
+    <default_value/>
+    <delete_roles/>
+    <dependent/>
+    <dependent_on_field/>
+    <display>true</display>
+    <dynamic_creation>false</dynamic_creation>
+    <dynamic_creation_script/>
+    <dynamic_default_value/>
+    <dynamic_ref_qual/>
+    <element>u_name</element>
+    <element_reference>false</element_reference>
+    <foreign_database/>
+    <function_definition/>
+    <function_field>false</function_field>
+    <internal_type display_value="String">string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>255</max_length>
+    <name>u_import_cmdb_foundation</name>
+    <next_element/>
+    <primary>false</primary>
+    <read_only>false</read_only>
+    <read_roles/>
+    <reference/>
+    <reference_cascade_rule/>
+    <reference_floats>false</reference_floats>
+    <reference_key/>
+    <reference_qual/>
+    <reference_qual_condition/>
+    <reference_type/>
+    <sizeclass>0</sizeclass>
+    <spell_check>false</spell_check>
+    <staged>false</staged>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>u_import_cmdb_foundation.u_name</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_dictionary_b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <table_reference>false</table_reference>
+    <text_index>false</text_index>
+    <unique>false</unique>
+    <use_dependent_field>false</use_dependent_field>
+    <use_dynamic_default>false</use_dynamic_default>
+    <use_reference_qualifier>simple</use_reference_qualifier>
+    <virtual>false</virtual>
+    <widget/>
+    <write_roles/>
+    <xml_view>false</xml_view>
+  </sys_dictionary>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Field</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 3 – Field: u_serial_id (string, 255)
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_dictionary_c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_dictionary">
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <attributes/>
+    <audit>false</audit>
+    <calculation/>
+    <choice>0</choice>
+    <choice_field/>
+    <choice_table/>
+    <column_label>Serial ID</column_label>
+    <comments/>
+    <default_value/>
+    <delete_roles/>
+    <dependent/>
+    <dependent_on_field/>
+    <display>false</display>
+    <dynamic_creation>false</dynamic_creation>
+    <dynamic_creation_script/>
+    <dynamic_default_value/>
+    <dynamic_ref_qual/>
+    <element>u_serial_id</element>
+    <element_reference>false</element_reference>
+    <foreign_database/>
+    <function_definition/>
+    <function_field>false</function_field>
+    <internal_type display_value="String">string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>255</max_length>
+    <name>u_import_cmdb_foundation</name>
+    <next_element/>
+    <primary>false</primary>
+    <read_only>false</read_only>
+    <read_roles/>
+    <reference/>
+    <reference_cascade_rule/>
+    <reference_floats>false</reference_floats>
+    <reference_key/>
+    <reference_qual/>
+    <reference_qual_condition/>
+    <reference_type/>
+    <sizeclass>0</sizeclass>
+    <spell_check>false</spell_check>
+    <staged>false</staged>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>u_import_cmdb_foundation.u_serial_id</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_dictionary_c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <table_reference>false</table_reference>
+    <text_index>false</text_index>
+    <unique>false</unique>
+    <use_dependent_field>false</use_dependent_field>
+    <use_dynamic_default>false</use_dynamic_default>
+    <use_reference_qualifier>simple</use_reference_qualifier>
+    <virtual>false</virtual>
+    <widget/>
+    <write_roles/>
+    <xml_view>false</xml_view>
+  </sys_dictionary>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Field</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 4 – Field: u_description (string, 1000)
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_dictionary_d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_dictionary">
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <attributes/>
+    <audit>false</audit>
+    <calculation/>
+    <choice>0</choice>
+    <choice_field/>
+    <choice_table/>
+    <column_label>Description</column_label>
+    <comments/>
+    <default_value/>
+    <delete_roles/>
+    <dependent/>
+    <dependent_on_field/>
+    <display>false</display>
+    <dynamic_creation>false</dynamic_creation>
+    <dynamic_creation_script/>
+    <dynamic_default_value/>
+    <dynamic_ref_qual/>
+    <element>u_description</element>
+    <element_reference>false</element_reference>
+    <foreign_database/>
+    <function_definition/>
+    <function_field>false</function_field>
+    <internal_type display_value="String">string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>1000</max_length>
+    <name>u_import_cmdb_foundation</name>
+    <next_element/>
+    <primary>false</primary>
+    <read_only>false</read_only>
+    <read_roles/>
+    <reference/>
+    <reference_cascade_rule/>
+    <reference_floats>false</reference_floats>
+    <reference_key/>
+    <reference_qual/>
+    <reference_qual_condition/>
+    <reference_type/>
+    <sizeclass>0</sizeclass>
+    <spell_check>false</spell_check>
+    <staged>false</staged>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>u_import_cmdb_foundation.u_description</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_dictionary_d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <table_reference>false</table_reference>
+    <text_index>false</text_index>
+    <unique>false</unique>
+    <use_dependent_field>false</use_dependent_field>
+    <use_dynamic_default>false</use_dynamic_default>
+    <use_reference_qualifier>simple</use_reference_qualifier>
+    <virtual>false</virtual>
+    <widget/>
+    <write_roles/>
+    <xml_view>false</xml_view>
+  </sys_dictionary>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Field</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 5 – Field: u_assignment_group (string, 255)
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_dictionary_e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_dictionary">
+  <sys_dictionary action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <array>false</array>
+    <attributes/>
+    <audit>false</audit>
+    <calculation/>
+    <choice>0</choice>
+    <choice_field/>
+    <choice_table/>
+    <column_label>Assignment Group</column_label>
+    <comments/>
+    <default_value/>
+    <delete_roles/>
+    <dependent/>
+    <dependent_on_field/>
+    <display>false</display>
+    <dynamic_creation>false</dynamic_creation>
+    <dynamic_creation_script/>
+    <dynamic_default_value/>
+    <dynamic_ref_qual/>
+    <element>u_assignment_group</element>
+    <element_reference>false</element_reference>
+    <foreign_database/>
+    <function_definition/>
+    <function_field>false</function_field>
+    <internal_type display_value="String">string</internal_type>
+    <mandatory>false</mandatory>
+    <max_length>255</max_length>
+    <name>u_import_cmdb_foundation</name>
+    <next_element/>
+    <primary>false</primary>
+    <read_only>false</read_only>
+    <read_roles/>
+    <reference/>
+    <reference_cascade_rule/>
+    <reference_floats>false</reference_floats>
+    <reference_key/>
+    <reference_qual/>
+    <reference_qual_condition/>
+    <reference_type/>
+    <sizeclass>0</sizeclass>
+    <spell_check>false</spell_check>
+    <staged>false</staged>
+    <sys_class_name>sys_dictionary</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>u_import_cmdb_foundation.u_assignment_group</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_dictionary_e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <table_reference>false</table_reference>
+    <text_index>false</text_index>
+    <unique>false</unique>
+    <use_dependent_field>false</use_dependent_field>
+    <use_dynamic_default>false</use_dynamic_default>
+    <use_reference_qualifier>simple</use_reference_qualifier>
+    <virtual>false</virtual>
+    <widget/>
+    <write_roles/>
+    <xml_view>false</xml_view>
+  </sys_dictionary>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Field</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 6 – Transform Map: Import CMDB Foundation Transform
+                  source → u_import_cmdb_foundation
+                  target → cmdb_ci
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_transform_map_f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_transform_map">
+  <sys_transform_map action="INSERT_OR_UPDATE">
+    <active>true</active>
+    <auto_map_matching_fields>false</auto_map_matching_fields>
+    <field_map_class/>
+    <name>Import CMDB Foundation Transform</name>
+    <order>100</order>
+    <run_business_rules>true</run_business_rules>
+    <run_script>false</run_script>
+    <script/>
+    <source_table display_value="Import CMDB Foundation">u_import_cmdb_foundation</source_table>
+    <sys_class_name>sys_transform_map</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>Import CMDB Foundation Transform</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_transform_map_f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <target_table display_value="Configuration Item">cmdb_ci</target_table>
+  </sys_transform_map>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Transform Map</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 7 – Transform Entry: u_name → name  [COALESCE]
+                  This is the deduplication key: if a cmdb_ci
+                  record already has this name it is UPDATED,
+                  not inserted again.
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_transform_entry_a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_transform_entry">
+  <sys_transform_entry action="INSERT_OR_UPDATE">
+    <coalesce>true</coalesce>
+    <coalesce_empty_fields>false</coalesce_empty_fields>
+    <field>name</field>
+    <map display_value="Import CMDB Foundation Transform">f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</map>
+    <order>100</order>
+    <reference_key/>
+    <source_field>u_name</source_field>
+    <source_script/>
+    <sys_class_name>sys_transform_entry</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>Import CMDB Foundation Transform_name</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_transform_entry_a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>field</type>
+    <use_source_script>false</use_source_script>
+  </sys_transform_entry>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Transform Entry</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 8 – Transform Entry: u_serial_id → serial_number
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_transform_entry_b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_transform_entry">
+  <sys_transform_entry action="INSERT_OR_UPDATE">
+    <coalesce>false</coalesce>
+    <coalesce_empty_fields>false</coalesce_empty_fields>
+    <field>serial_number</field>
+    <map display_value="Import CMDB Foundation Transform">f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</map>
+    <order>200</order>
+    <reference_key/>
+    <source_field>u_serial_id</source_field>
+    <source_script/>
+    <sys_class_name>sys_transform_entry</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>Import CMDB Foundation Transform_serial_number</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_transform_entry_b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>field</type>
+    <use_source_script>false</use_source_script>
+  </sys_transform_entry>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Transform Entry</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 9 – Transform Entry: u_description → short_description
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_transform_entry_c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_transform_entry">
+  <sys_transform_entry action="INSERT_OR_UPDATE">
+    <coalesce>false</coalesce>
+    <coalesce_empty_fields>false</coalesce_empty_fields>
+    <field>short_description</field>
+    <map display_value="Import CMDB Foundation Transform">f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</map>
+    <order>300</order>
+    <reference_key/>
+    <source_field>u_description</source_field>
+    <source_script/>
+    <sys_class_name>sys_transform_entry</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>Import CMDB Foundation Transform_short_description</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_transform_entry_c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>field</type>
+    <use_source_script>false</use_source_script>
+  </sys_transform_entry>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Transform Entry</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+  <!-- ═══════════════════════════════════════════════════════
+       UPDATE 10 – Transform Entry: u_assignment_group → assignment_group
+                   reference_key="name" resolves the group by its name
+                   from the sys_user_group table.
+       ═══════════════════════════════════════════════════════ -->
+  <sys_update_xml action="INSERT_OR_UPDATE">
+    <action>INSERT_OR_UPDATE</action>
+    <application display_value="Global">global</application>
+    <category>customer</category>
+    <name>sys_transform_entry_d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6</name>
+    <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<record_update table="sys_transform_entry">
+  <sys_transform_entry action="INSERT_OR_UPDATE">
+    <coalesce>false</coalesce>
+    <coalesce_empty_fields>false</coalesce_empty_fields>
+    <field>assignment_group</field>
+    <map display_value="Import CMDB Foundation Transform">f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2</map>
+    <order>400</order>
+    <reference_key>name</reference_key>
+    <source_field>u_assignment_group</source_field>
+    <source_script/>
+    <sys_class_name>sys_transform_entry</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_name>Import CMDB Foundation Transform_assignment_group</sys_name>
+    <sys_package display_value="Global" source="global">global</sys_package>
+    <sys_policy/>
+    <sys_scope display_value="Global">global</sys_scope>
+    <sys_update_name>sys_transform_entry_d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6</sys_update_name>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>field</type>
+    <use_source_script>false</use_source_script>
+  </sys_transform_entry>
+</record_update>]]></payload>
+    <replace_on_upgrade>false</replace_on_upgrade>
+    <reverted_from/>
+    <sys_class_name>sys_update_xml</sys_class_name>
+    <sys_created_by>admin</sys_created_by>
+    <sys_created_on>2026-04-09 00:00:00</sys_created_on>
+    <sys_id>b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6</sys_id>
+    <sys_mod_count>0</sys_mod_count>
+    <sys_updated_by>admin</sys_updated_by>
+    <sys_updated_on>2026-04-09 00:00:00</sys_updated_on>
+    <type>Transform Entry</type>
+    <update_set display_value="Import CMDB Foundation Catalog">f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6</update_set>
+  </sys_update_xml>
+
+</unload>
